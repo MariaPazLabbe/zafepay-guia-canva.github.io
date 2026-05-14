@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Zafepay · Guía para Canva</title>
+<style>
+  :root{
+    --zafe-blue:#4F4FE8;
+    --zafe-blue-deep:#2E2EBF;
+    --zafe-blue-soft:#EEEDFE;
+    --zafe-mint:#34D8A3;
+    --zafe-mint-soft:#E3F9F0;
+    --zafe-yellow:#FFD84D;
+    --zafe-ink:#0F1037;
+    --zafe-gray:#6B6E8C;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{font-family:'Inter','Helvetica Neue',Arial,sans-serif; background:#FAFAFE; color:#0F1037; -webkit-font-smoothing:antialiased; line-height:1.6;}
+  .page{max-width:920px; margin:0 auto; padding:60px 32px 120px;}
+
+  .hero{margin-bottom:48px;}
+  .hero .tag{display:inline-block; background:var(--zafe-blue-soft); color:var(--zafe-blue-deep); font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; padding:6px 14px; border-radius:999px; margin-bottom:18px;}
+  .hero h1{font-size:42px; font-weight:700; letter-spacing:-0.025em; margin-bottom:14px; line-height:1.15;}
+  .hero p{font-size:17px; color:var(--zafe-gray); max-width:680px; line-height:1.6;}
+
+  .toc{background:white; border:1px solid #E5E5EE; border-radius:14px; padding:24px 28px; margin-bottom:48px;}
+  .toc h3{font-size:12px; font-weight:600; color:var(--zafe-gray); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px;}
+  .toc ol{list-style:none; counter-reset:toc;}
+  .toc li{counter-increment:toc; padding:8px 0; border-bottom:1px solid #F2F2F7; font-size:15px; display:flex; align-items:center; gap:14px;}
+  .toc li:last-child{border-bottom:none;}
+  .toc li::before{content:counter(toc, decimal-leading-zero); font-family:monospace; font-size:13px; color:var(--zafe-blue); font-weight:700; min-width:32px;}
+  .toc a{color:#0F1037; text-decoration:none; flex:1;}
+  .toc a:hover{color:var(--zafe-blue);}
+
+  h2.section{font-size:28px; font-weight:700; letter-spacing:-0.02em; margin:64px 0 8px; padding-top:24px; border-top:2px solid #E5E5EE;}
+  h2.section .num{font-family:monospace; font-size:14px; color:var(--zafe-blue); font-weight:600; display:block; margin-bottom:6px;}
+  .section-sub{font-size:15px; color:var(--zafe-gray); margin-bottom:28px; max-width:680px;}
+
+  h3.sub{font-size:18px; font-weight:600; margin:32px 0 12px; letter-spacing:-0.01em;}
+
+  .card{background:white; border:1px solid #E5E5EE; border-radius:12px; padding:20px 24px; margin-bottom:16px;}
+  .card.tip{background:var(--zafe-mint-soft); border-color:rgba(52,216,163,0.3);}
+  .card.warn{background:#FFF8E5; border-color:rgba(255,216,77,0.4);}
+  .card p{font-size:14px; color:#0F1037; line-height:1.6;}
+  .card p + p{margin-top:10px;}
+  .card strong{color:var(--zafe-blue);}
+
+  .steps{counter-reset:step; list-style:none; margin:16px 0;}
+  .steps li{counter-increment:step; padding:14px 0 14px 56px; position:relative; border-bottom:1px solid #F2F2F7; font-size:14px; line-height:1.6;}
+  .steps li:last-child{border-bottom:none;}
+  .steps li::before{content:counter(step); position:absolute; left:0; top:14px; width:36px; height:36px; border-radius:50%; background:var(--zafe-blue); color:white; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600;}
+  .steps li strong{color:var(--zafe-blue-deep);}
+  .steps li code{background:#F2F2F7; padding:2px 8px; border-radius:4px; font-size:13px; font-family:monospace;}
+
+  .palette-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; margin:20px 0;}
+  .palette-card{padding:18px; border-radius:10px; font-family:monospace; color:white;}
+  .palette-card .name{font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:8px; opacity:0.85;}
+  .palette-card .hex{font-size:16px; font-weight:600; margin-bottom:4px;}
+  .palette-card .use{font-size:11px; opacity:0.75; line-height:1.4;}
+
+  table{width:100%; border-collapse:collapse; margin:16px 0; background:white; border-radius:10px; overflow:hidden; border:1px solid #E5E5EE;}
+  th, td{padding:12px 16px; text-align:left; font-size:13px; border-bottom:1px solid #F2F2F7;}
+  th{background:#F9F9FE; font-size:11px; font-weight:600; color:var(--zafe-gray); letter-spacing:0.04em; text-transform:uppercase;}
+  td code{font-family:monospace; font-size:12px; background:#F2F2F7; padding:2px 6px; border-radius:4px;}
+  td:first-child{font-weight:500;}
+
+  .visual-ref{background:white; border:1px solid #E5E5EE; border-radius:12px; padding:24px; margin:20px 0;}
+  .visual-ref h4{font-size:13px; font-weight:600; color:var(--zafe-gray); letter-spacing:0.04em; text-transform:uppercase; margin-bottom:14px;}
+
+  .layer-list{list-style:none;}
+  .layer-list li{padding:10px 0; padding-left:32px; position:relative; font-size:13px; border-bottom:1px solid #F2F2F7;}
+  .layer-list li:last-child{border-bottom:none;}
+  .layer-list li::before{content:'▸'; position:absolute; left:8px; color:var(--zafe-blue); font-size:14px;}
+  .layer-list strong{color:var(--zafe-ink);}
+  .layer-list code{background:#F2F2F7; padding:2px 6px; border-radius:4px; font-size:12px; font-family:monospace;}
+
+  kbd{background:#0F1037; color:white; padding:2px 8px; border-radius:4px; font-family:monospace; font-size:12px;}
+
+  .cta-box{background:var(--zafe-blue); color:white; padding:32px; border-radius:14px; margin-top:48px;}
+  .cta-box h3{font-size:20px; font-weight:600; margin-bottom:10px;}
+  .cta-box p{font-size:15px; line-height:1.6; opacity:0.9;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <span class="tag">Guía paso a paso · Canva</span>
+    <h1>Cómo recrear tu sistema Zafepay en Canva</h1>
+    <p>Vas a recrear las 3 plantillas del carrusel "4 errores al cobrar mensualidades" en Canva siguiendo este manual. Una vez listas, las guardas como template y producir cada nuevo carrusel mensual te toma 5-10 minutos. Tiempo total estimado de setup inicial: <strong>45-60 minutos</strong>.</p>
+  </div>
+
+  <div class="toc">
+    <h3>Contenido</h3>
+    <ol>
+      <li><a href="#prep">Preparación · Brand Kit + Documento</a></li>
+      <li><a href="#paleta">Paleta de colores Zafepay</a></li>
+      <li><a href="#fuentes">Tipografía</a></li>
+      <li><a href="#slide1">Slide 01 · Portada con silueta</a></li>
+      <li><a href="#slide2">Slide 02 · Lista de errores</a></li>
+      <li><a href="#slide3">Slide 03 · Cierre con dashboard</a></li>
+      <li><a href="#templates">Guardar como template + reutilizar</a></li>
+      <li><a href="#trucos">Trucos avanzados de Canva</a></li>
+    </ol>
+  </div>
+
+  <!-- 1. PREPARACIÓN -->
+  <h2 class="section" id="prep"><span class="num">01</span>Preparación inicial</h2>
+  <p class="section-sub">Antes de armar las slides, configuramos el Brand Kit y el documento base. Esto se hace UNA SOLA VEZ y queda guardado para siempre.</p>
+
+  <h3 class="sub">A. Configurar Brand Kit (requiere Canva Pro)</h3>
+  <ol class="steps">
+    <li>En Canva, ve a <strong>Brand → Brand Kit</strong> (icono de paleta en el menú lateral).</li>
+    <li>En <strong>Colores</strong>, agrega los 5 colores de la paleta Zafepay (los tienes en la sección 02 abajo). Crea una paleta llamada "Zafepay 2026".</li>
+    <li>En <strong>Fuentes</strong>, configura <code>Inter</code> como fuente primaria. Si no la encuentras, usa <code>Poppins</code> que es muy similar.</li>
+    <li>En <strong>Logos</strong>, sube tu logo oficial de Zafepay en sus 3 versiones (color sobre fondo claro, blanco sobre fondo oscuro, con "by PLAGLABS").</li>
+  </ol>
+
+  <div class="card tip">
+    <p><strong>💡 Sin Canva Pro:</strong> puedes igual usar los hex codes manualmente cada vez y subir el logo como elemento. El flujo es más lento pero funciona.</p>
+  </div>
+
+  <h3 class="sub">B. Crear el documento base</h3>
+  <ol class="steps">
+    <li>Click en <strong>Create a design → Custom size</strong>.</li>
+    <li>Ingresa dimensiones: <strong>1080 px × 1350 px</strong>. Click en "Create new design".</li>
+    <li>Crea <strong>3 páginas</strong> (botón "+" abajo) — una por cada slide del carrusel.</li>
+    <li>Renombra el documento: "Zafepay · Educación · 4 errores mensualidades".</li>
+  </ol>
+
+  <!-- 2. PALETA -->
+  <h2 class="section" id="paleta"><span class="num">02</span>Paleta de colores Zafepay</h2>
+  <p class="section-sub">Estos 6 colores cubren toda la identidad. Copia los hex codes a tu Brand Kit.</p>
+
+  <div class="palette-grid">
+    <div class="palette-card" style="background:#4F4FE8;">
+      <div class="name">Zafepay Blue</div>
+      <div class="hex">#4F4FE8</div>
+      <div class="use">Fondo principal</div>
+    </div>
+    <div class="palette-card" style="background:#2E2EBF;">
+      <div class="name">Blue Deep</div>
+      <div class="hex">#2E2EBF</div>
+      <div class="use">Acentos, sombras</div>
+    </div>
+    <div class="palette-card" style="background:#34D8A3; color:#0F1037;">
+      <div class="name">Mint</div>
+      <div class="hex">#34D8A3</div>
+      <div class="use">Detalles éxito, CTAs</div>
+    </div>
+    <div class="palette-card" style="background:#FFD84D; color:#0F1037;">
+      <div class="name">Yellow Highlight</div>
+      <div class="hex">#FFD84D</div>
+      <div class="use">Resaltado de palabras</div>
+    </div>
+    <div class="palette-card" style="background:#0F1037;">
+      <div class="name">Ink</div>
+      <div class="hex">#0F1037</div>
+      <div class="use">Texto, fondos premium</div>
+    </div>
+    <div class="palette-card" style="background:#EEEDFE; color:#2E2EBF;">
+      <div class="name">Blue Soft</div>
+      <div class="hex">#EEEDFE</div>
+      <div class="use">Fondos claros</div>
+    </div>
+  </div>
+
+  <!-- 3. FUENTES -->
+  <h2 class="section" id="fuentes"><span class="num">03</span>Tipografía</h2>
+  <p class="section-sub">Un solo sistema tipográfico (Inter) en distintos pesos y tamaños.</p>
+
+  <table>
+    <thead>
+      <tr><th>Uso</th><th>Fuente</th><th>Tamaño</th><th>Peso</th><th>Tracking</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Titular principal (h1)</td><td><code>Inter</code></td><td>96 pt</td><td>Bold (700)</td><td>-3% (cerrado)</td></tr>
+      <tr><td>Titular medio (h2)</td><td><code>Inter</code></td><td>56 pt</td><td>Bold (700)</td><td>-2%</td></tr>
+      <tr><td>Titular cierre (h3)</td><td><code>Inter</code></td><td>60 pt</td><td>Bold (700)</td><td>-2%</td></tr>
+      <tr><td>Subtítulo</td><td><code>Inter</code></td><td>34 pt</td><td>Regular (400)</td><td>0</td></tr>
+      <tr><td>Eyebrow / etiqueta</td><td><code>Inter</code></td><td>24 pt</td><td>SemiBold (600)</td><td>+14% (espaciado)</td></tr>
+      <tr><td>Texto de errores</td><td><code>Inter</code></td><td>34 pt</td><td>Medium (500)</td><td>0</td></tr>
+      <tr><td>Pill / badge</td><td><code>Inter</code></td><td>26 pt</td><td>SemiBold (600)</td><td>0</td></tr>
+      <tr><td>Logo "zafepay"</td><td><code>Inter</code></td><td>32 pt</td><td>SemiBold (600)</td><td>-2%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card warn">
+    <p><strong>⚠ Importante:</strong> Inter es <strong>gratuita y está disponible en Canva</strong>. Si la usuaria de tu cuenta no la encuentra, busca "Inter" en el buscador de fuentes y la podrás activar. Alternativa equivalente: <code>Poppins</code> o <code>Manrope</code>.</p>
+  </div>
+
+  <!-- 4. SLIDE 1 -->
+  <h2 class="section" id="slide1"><span class="num">04</span>Slide 01 · Portada con silueta</h2>
+  <p class="section-sub">Estructura: fondo azul + 2 círculos decorativos + silueta de persona + logo + titular + sub + badge mint.</p>
+
+  <h3 class="sub">Capas de abajo hacia arriba</h3>
+  <ul class="layer-list">
+    <li><strong>1. Fondo:</strong> rectángulo 1080×1350 color <code>#4F4FE8</code>.</li>
+    <li><strong>2. Círculo decorativo arriba derecha:</strong> elipse <code>520×520</code>, color <code>#34D8A3</code>, opacidad <strong>18%</strong>, posición fuera del lienzo (centrado en x:1080, y:-100).</li>
+    <li><strong>3. Círculo decorativo abajo izquierda:</strong> elipse <code>440×440</code>, color <code>#2E2EBF</code>, opacidad <strong>70%</strong>, centrado en x:-40, y:1450.</li>
+    <li><strong>4. Sombra elíptica (piso):</strong> elipse <code>560×90</code>, color <code>#0F1037</code> con efecto blur 40px, opacidad 35%, centrado horizontalmente, y:1240.</li>
+    <li><strong>5. Foto de persona (silueta):</strong> sube foto PNG con fondo transparente, dimensiona a ~620×1020, posición x:430, y:230. <strong>Tip:</strong> usa Canva Pro "Background Remover" o súbela ya procesada con remove.bg.</li>
+    <li><strong>6. Logo Zafepay:</strong> tu logo oficial blanco, alto ~70px, posición x:60, y:60.</li>
+    <li><strong>7. Número slide:</strong> texto "01 / 03", Inter 22pt regular, color blanco 55% opacidad, posición x:980, y:60.</li>
+    <li><strong>8. Eyebrow:</strong> línea de 48px ancho × 3px alto color <code>#34D8A3</code> + texto "Cobranza inteligente" Inter SemiBold 24pt tracking 14%, color <code>#34D8A3</code>, mayúsculas. Posición x:60, y:300.</li>
+    <li><strong>9. Titular:</strong> "Los 4 errores más comunes al cobrar <span style="background:#FFD84D; color:#0F1037; padding:0 8px; border-radius:4px;">mensualidades</span>" — Inter Bold 96pt, color blanco. La palabra "mensualidades" va con fondo amarillo <code>#FFD84D</code>, color de texto <code>#0F1037</code>, padding 12px horizontal. Posición x:60, y:360.</li>
+    <li><strong>10. Subtítulo:</strong> "Que el 2026 no te encuentre cometiendo estos errores 👀" — Inter Regular 34pt, color blanco 90% opacidad. Posición x:60, y:700.</li>
+    <li><strong>11. Badge mint flotante:</strong> rectángulo redondeado (border-radius 50px) <code>#34D8A3</code> con texto "Desliza →" Inter SemiBold 26pt color <code>#0F1037</code>, padding 20px×36px. Posición x:60, y:1180. Aplica sombra suave.</li>
+  </ul>
+
+  <div class="card tip">
+    <p><strong>🪄 Cómo lograr la silueta sin marco:</strong> usa una foto PNG con fondo transparente. En Canva Pro, sube la foto y aplica <strong>"Edit photo → Background Remover"</strong>. Alternativa gratis: pasa la foto por <strong>remove.bg</strong> antes de subir.</p>
+  </div>
+
+  <!-- 5. SLIDE 2 -->
+  <h2 class="section" id="slide2"><span class="num">05</span>Slide 02 · Lista de errores</h2>
+  <p class="section-sub">Estructura: fondo azul + círculo decorativo + 4 cards de errores numerados + pill amarillo abajo.</p>
+
+  <h3 class="sub">Capas</h3>
+  <ul class="layer-list">
+    <li><strong>1. Fondo:</strong> rectángulo 1080×1350 color <code>#4F4FE8</code>.</li>
+    <li><strong>2. Círculo decorativo arriba izquierda:</strong> elipse <code>480×480</code>, color <code>#2E2EBF</code>, opacidad 50%, posición x:-200, y:-200.</li>
+    <li><strong>3. Logo Zafepay:</strong> blanco, posición x:60, y:60.</li>
+    <li><strong>4. Número slide "02 / 03":</strong> x:980, y:60.</li>
+    <li><strong>5. Eyebrow:</strong> "Los 4 errores" con línea mint, posición x:60, y:200.</li>
+    <li><strong>6. Pregunta principal (h2):</strong> "¿Los reconoces en tu día a día?" — Inter Bold 56pt, blanco, posición x:60, y:280.</li>
+    <li><strong>7. Card error 1:</strong> rectángulo redondeado (radius 24px) con fondo <code>rgba(255,255,255,0.06)</code>, dimensiones aproximadas 960×112px, padding interno 30×40px. Dentro: círculo mint <code>#34D8A3</code> 76×76px con número "1" Inter Bold 36pt color ink, y a la derecha el texto "Depender de <strong>transferencias manuales</strong>." Inter Medium 34pt blanco (las palabras "transferencias manuales" en Bold 700). Posición x:60, y:480.</li>
+    <li><strong>8. Card error 2:</strong> duplica el card 1 hacia abajo, cambia número a "2" y texto a "No tener <strong>recordatorios automáticos</strong>." Gap entre cards: 26px (posición y:618).</li>
+    <li><strong>9. Card error 3:</strong> duplica, cambia número a "3" y texto a "No definir <strong>fechas claras de cobro</strong>." (y:756).</li>
+    <li><strong>10. Card error 4:</strong> duplica, cambia número a "4" y texto a "Falta de <strong>seguimiento estructurado</strong>." (y:894).</li>
+    <li><strong>11. Pill amarillo:</strong> rectángulo redondeado <code>#FFD84D</code>, texto "⚡ Menos fricción. Más tiempo para crecer." Inter SemiBold 28pt color ink, padding 20×40px. Posición x:60, y:1150.</li>
+    <li><strong>12. Sombra de la pill:</strong> aplica efecto "shadow" en Canva con offset y blur generoso.</li>
+  </ul>
+
+  <div class="card tip">
+    <p><strong>🪄 Truco para duplicar los cards de errores:</strong> arma el card 1 perfectamente, agrúpalo (selecciona círculo + texto + fondo y <kbd>Cmd+G</kbd>), después duplica con <kbd>Cmd+D</kbd> y solo cambias el número y el texto. Te ahorra 80% del tiempo.</p>
+  </div>
+
+  <!-- 6. SLIDE 3 -->
+  <h2 class="section" id="slide3"><span class="num">06</span>Slide 03 · Cierre con dashboard</h2>
+  <p class="section-sub">Estructura: fondo split azul/blanco + titular con highlight + mockup del dashboard con 6 KPIs + CTA pill ink abajo.</p>
+
+  <h3 class="sub">Capas</h3>
+  <ul class="layer-list">
+    <li><strong>1. Fondo split:</strong> dos rectángulos. Arriba 1080×472px color <code>#4F4FE8</code>. Abajo 1080×878px color <code>#FFFFFF</code>. (El gradient del editor se simplifica a split para Canva.)</li>
+    <li><strong>2. Logo Zafepay blanco:</strong> x:60, y:60.</li>
+    <li><strong>3. Número "03 / 03":</strong> x:980, y:60.</li>
+    <li><strong>4. Titular h3:</strong> "Evitarlos cambia <span style="background:#FFD84D; color:#0F1037; padding:0 6px; border-radius:4px;">completamente</span> tu gestión" — Inter Bold 60pt blanco, palabra "completamente" con highlight amarillo. Posición x:60, y:280.</li>
+    <li><strong>5. Subtítulo:</strong> "Así se ve tu cobranza con Zafepay." Inter Regular 30pt blanco 90% opacidad. Posición x:60, y:430.</li>
+    <li><strong>6. Dashboard contenedor:</strong> rectángulo redondeado blanco (radius 32px) con sombra fuerte, dimensiones 960×590px. Posición x:60, y:540. Aplica sombra: x:0, y:24, blur 60, color ink 18%.</li>
+    <li><strong>7. Sidebar dashboard:</strong> dentro del contenedor, rectángulo izquierdo 200px de ancho, color <code>#4F4FE8</code>. Contiene mini-logo arriba + 7 items de menú en texto blanco Inter 16pt (uno destacado "Resumen" con fondo blanco 18% opacidad).</li>
+    <li><strong>8. Header del dashboard:</strong> texto "Resumen del mes" Inter SemiBold 24pt + a la derecha pill blanca con borde "01-05-2026 → 31-07-2026" Inter 14pt.</li>
+    <li><strong>9. Grid de 6 KPI cards:</strong> 3 columnas × 2 filas, cada card con fondo <code>#F9F9FE</code>, radius 14px, padding 18×14px, borde izquierdo de 4px de color (alterna entre los colores de marca):
+      <ul style="list-style:none; margin-top:8px; padding-left:16px;">
+        <li>• "Total recaudado / $43.538.083" — borde <code>#4F4FE8</code></li>
+        <li>• "Transacciones / 837" — borde <code>#34D8A3</code></li>
+        <li>• "Ticket promedio / $52.016" — borde <code>#2E2EBF</code></li>
+        <li>• "Tasa conversión / 73,38%" — borde <code>#FFD84D</code></li>
+        <li>• "Total deuda / $332.090" — borde <code>#F59E0B</code></li>
+        <li>• "Total deudores / 4" — borde <code>#E24B4A</code></li>
+      </ul>
+    </li>
+    <li><strong>10. CTA pill al pie:</strong> rectángulo redondeado full-width (con padding lateral de 60px), color <code>#0F1037</code>. Texto "💬 Escríbenos y te mostramos cómo funciona <span style="color:#34D8A3;">→</span>" Inter SemiBold 30pt blanco (flecha mint). Posición x:60, y:1190. Sombra: x:0, y:16, blur 40, color ink 25%.</li>
+  </ul>
+
+  <!-- 7. GUARDAR TEMPLATE -->
+  <h2 class="section" id="templates"><span class="num">07</span>Guardar como template + reutilizar</h2>
+  <p class="section-sub">Una vez tengas las 3 slides perfectas, conviértelas en plantilla para que cada mes solo cambies el copy.</p>
+
+  <ol class="steps">
+    <li>Con tu documento abierto, ve a <strong>File → Save as template</strong> (o "Guardar como plantilla").</li>
+    <li>Pone el nombre: <strong>"Zafepay · Carrusel mensual base"</strong>.</li>
+    <li>Cada vez que tengas un nuevo carrusel, ve a tus templates, duplica este y editas el texto + foto. Te toma <strong>10 minutos por carrusel</strong>.</li>
+    <li>Para mantener el sistema, también guarda variantes: <strong>"Zafepay · Portada"</strong>, <strong>"Zafepay · Lista de errores"</strong>, <strong>"Zafepay · Cierre con producto"</strong>. Así puedes mezclar y combinar plantillas según el tema del mes.</li>
+  </ol>
+
+  <!-- 8. TRUCOS -->
+  <h2 class="section" id="trucos"><span class="num">08</span>Trucos avanzados de Canva</h2>
+
+  <h3 class="sub">A. Magic Resize (Canva Pro)</h3>
+  <p class="section-sub">Con un click conviertes tu carrusel 1080×1350 a otros formatos: Instagram cuadrado, story 1080×1920, Reel, LinkedIn post, etc. Cada uno se reorganiza automáticamente. Ahorra horas.</p>
+
+  <h3 class="sub">B. Animaciones para Reels</h3>
+  <p class="section-sub">Selecciona cualquier elemento → Animar → elige tipo (Rise, Fade, Pop). Después exporta como video MP4 y sube como Reel. Tu sistema editorial puede vivir como Reel sin trabajo adicional.</p>
+
+  <h3 class="sub">C. Brand Kit + Magic Write</h3>
+  <p class="section-sub">Si activas Canva Pro, puedes usar Magic Write para generar variantes de copy por slide a partir de un brief, manteniendo el tono Zafepay.</p>
+
+  <h3 class="sub">D. Versionado por rubro</h3>
+  <p class="section-sub">Crea una carpeta por rubro (Educación, PetVet, Inmobiliaria, Seguros) y dentro guarda las versiones específicas. Permite producción paralela del equipo.</p>
+
+  <div class="cta-box">
+    <h3>¿Necesitas ayuda recreando alguna plantilla?</h3>
+    <p>Si te trabas en algún paso específico, dime exactamente cuál y te lo explico con más detalle. También puedo generarte versiones SVG de cada slide para importar directo a Canva (algunos elementos se preservan, otros tendrás que ajustar).</p>
+  </div>
+
+</div>
+</body>
+</html>
